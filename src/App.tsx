@@ -39,7 +39,7 @@ const products: Product[] = [
     tone: 'Summer',
     bgFrom: 'from-emerald-50',
     bgTo: 'to-cream-200',
-    price: 29,
+    price: 24,
   },
   {
     id: 'kumara',
@@ -60,7 +60,7 @@ const products: Product[] = [
     tone: 'Earth',
     bgFrom: 'from-amber-50',
     bgTo: 'to-cream-200',
-    price: 29,
+    price: 24,
   },
   {
     id: 'blackcurrant',
@@ -81,7 +81,7 @@ const products: Product[] = [
     tone: 'Grown-up',
     bgFrom: 'from-purple-50',
     bgTo: 'to-cream-200',
-    price: 29,
+    price: 24,
   },
 ]
 
@@ -132,9 +132,9 @@ const testimonials = [
 ]
 
 const tiers = [
-  { name: 'Weekly', desc: '1 box every week', save: '10% off', price: '$26.10', sub: 'per box' },
-  { name: 'Fortnightly', desc: '1 box every two weeks', save: '12% off', price: '$25.50', sub: 'per box', popular: true },
-  { name: 'Monthly', desc: '2 boxes once a month', save: '15% off', price: '$24.65', sub: 'per box' },
+  { name: 'Weekly', desc: '1 box every week', save: '10% off', price: '$21.60', sub: 'per box' },
+  { name: 'Fortnightly', desc: '1 box every two weeks', save: '12% off', price: '$21.10', sub: 'per box', popular: true },
+  { name: 'Monthly', desc: '2 boxes once a month', save: '15% off', price: '$20.40', sub: 'per box' },
 ]
 
 const faqs = [
@@ -334,11 +334,11 @@ function App() {
           </div>
 
           {/* Image column — full-bleed, edge-to-edge */}
-          <div className="md:col-span-6 lg:col-span-7 relative">
-            <div
-              className="hero-crop absolute inset-0 md:rounded-l-[40px] md:ml-4 lg:ml-8 shadow-[0_30px_80px_-30px_rgba(15,38,24,0.5)]"
-              role="img"
-              aria-label="Kōwhai bar with fresh feijoa, almonds, and Mānuka honey"
+          <div className="md:col-span-6 lg:col-span-7 relative flex items-center justify-center bg-cream-100 md:rounded-l-[40px] md:ml-4 lg:ml-8 overflow-hidden shadow-[0_30px_80px_-30px_rgba(15,38,24,0.5)]">
+            <img
+              src="/images/img-06.png"
+              alt="Kōwhai bar with fresh feijoa, almonds, and Mānuka honey"
+              className="w-full h-full object-cover"
             />
             {/* Floating badge */}
             <div className="absolute left-4 bottom-6 md:left-auto md:-left-12 md:bottom-12 lg:-left-16 lg:bottom-16 w-28 h-28 md:w-36 md:h-36 rounded-full bg-cream shadow-lg flex flex-col items-center justify-center text-center p-3 ring-1 ring-forest-900/10 -rotate-[8deg]">
@@ -403,8 +403,8 @@ function App() {
                 className="product-card group reveal relative bg-cream-100 rounded-[24px] overflow-hidden border border-stone-900/5 hover:shadow-[0_30px_60px_-30px_rgba(15,38,24,0.4)]"
                 style={{ transitionDelay: `${i * 80}ms` }}
               >
-                <div className={`relative aspect-[4/5] overflow-hidden bg-gradient-to-b ${p.bgFrom} ${p.bgTo}`}>
-                  <img src={p.img} alt={`${p.name} box`} className="pack-img pack-zoom absolute inset-0 w-full h-full object-cover" />
+                <div className={`relative aspect-square overflow-hidden bg-gradient-to-b ${p.bgFrom} ${p.bgTo}`}>
+                  <img src={p.img} alt={`${p.name} box`} className="absolute inset-0 w-full h-full object-contain p-4 transition-transform duration-500 group-hover:scale-[1.04]" />
                   <div className="absolute top-4 left-4 bg-cream/90 backdrop-blur-sm rounded-full px-3 py-1 text-[10px] font-semibold tracking-micro uppercase text-forest-900 whitespace-nowrap">
                     {p.index} · {p.tone}
                   </div>
@@ -942,7 +942,7 @@ function App() {
               return (
                 <div key={id} className="flex gap-3 items-center bg-cream-100 rounded-2xl p-3 border border-stone-900/5">
                   <div className="w-16 h-16 rounded-xl overflow-hidden bg-cream-200 flex-shrink-0">
-                    <img src={p.img} alt={p.name} className="w-full h-full object-cover pack-zoom" />
+                    <img src={p.img} alt={p.name} className="w-full h-full object-contain p-1" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="font-display text-forest-900 text-[15px] leading-tight">{p.name}</p>
