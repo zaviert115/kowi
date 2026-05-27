@@ -4,10 +4,128 @@
 
 body {
   margin: 0;
-  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  background: #FBF7EE;
+  color: #1c1917;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 #root {
   min-height: 100vh;
+}
+
+/* Fraunces optical sizing + soft axis */
+.font-display,
+.font-serif {
+  font-family: 'Fraunces', Georgia, serif;
+  font-optical-sizing: auto;
+  font-variation-settings: 'SOFT' 50, 'WONK' 0;
+}
+
+/* Paper grain — applied via .grain on parent (must be position:relative) */
+.grain {
+  position: relative;
+}
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.06 0 0 0 0 0.04 0 0 0 0.7 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.55'/></svg>");
+  opacity: 0.10;
+  mix-blend-mode: multiply;
+  z-index: 1;
+}
+.grain-light::after { opacity: 0.06; }
+.grain-dark::after { opacity: 0.18; mix-blend-mode: overlay; }
+.grain > * { position: relative; z-index: 2; }
+
+/* Deckled bottom edge */
+.deckle-bottom {
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 100' preserveAspectRatio='none'><path d='M0,0 L1200,0 L1200,86 C1100,98 1020,72 940,84 C860,96 780,70 700,82 C620,94 540,68 460,80 C380,92 300,66 220,78 C140,90 60,64 0,76 Z' fill='black'/></svg>");
+          mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 100' preserveAspectRatio='none'><path d='M0,0 L1200,0 L1200,86 C1100,98 1020,72 940,84 C860,96 780,70 700,82 C620,94 540,68 460,80 C380,92 300,66 220,78 C140,90 60,64 0,76 Z' fill='black'/></svg>");
+  -webkit-mask-size: 100% 100%;
+          mask-size: 100% 100%;
+}
+
+/* Wordmark blends its white BG away on cream */
+.wordmark-blend { mix-blend-mode: multiply; }
+
+/* Hand-drawn underline wrapper */
+.ink-underline { position: relative; display: inline-block; }
+.ink-underline svg {
+  position: absolute;
+  left: -4%; right: -4%;
+  bottom: -0.22em;
+  width: 108%;
+  height: 0.5em;
+  overflow: visible;
+}
+
+/* Reveal on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Product card hover */
+.product-card {
+  transition: transform 0.5s cubic-bezier(.2,.7,.2,1), box-shadow 0.5s ease;
+}
+.product-card:hover { transform: translateY(-6px); }
+.product-card .pack-img { transition: transform 0.7s cubic-bezier(.2,.7,.2,1); }
+.product-card:hover .pack-img { transform: scale(1.30) translateY(0); }
+
+/* Cart badge pulse trigger */
+.pulse { animation: pulseRing 1.4s ease-out 2; }
+@keyframes pulseRing {
+  0%   { box-shadow: 0 0 0 0 rgba(244, 201, 93, 0.65); }
+  70%  { box-shadow: 0 0 0 10px rgba(244, 201, 93, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(244, 201, 93, 0); }
+}
+
+/* Marquee */
+@keyframes scrollX {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-track { animation: scrollX 38s linear infinite; }
+
+/* Drawer + modal transitions */
+.drawer { transition: transform 0.45s cubic-bezier(.2,.8,.2,1); transform: translateX(100%); }
+.drawer.open { transform: translateX(0); }
+.overlay { transition: opacity 0.3s ease; opacity: 0; pointer-events: none; }
+.overlay.open { opacity: 1; pointer-events: auto; }
+.modal { transition: opacity 0.3s ease, transform 0.3s ease; opacity: 0; transform: translateY(12px) scale(0.98); pointer-events: none; }
+.modal.open { opacity: 1; transform: none; pointer-events: auto; }
+
+/* Hero crop — img-06 has the headline burned into its LEFT half.
+   img-06 is 1254×1254 (square); cover into a 4:5 container only gives ~20%
+   horizontal crop room, not enough to hide the text. We use the wrapper as
+   a background-image div, zoomed 2.2× and pinned to the right edge, so only
+   the product+ingredients side of the photograph is visible. */
+.hero-crop {
+  background-image: url('/images/img-06.png');
+  background-size: 220% 220%;
+  background-position: 100% 50%;
+  background-repeat: no-repeat;
+}
+
+/* Pack zoom for product cards */
+.pack-zoom { object-position: 50% 22%; transform: scale(1.25); }
+
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .marquee-track { animation: none; }
+  .product-card { transition: none; }
 }
